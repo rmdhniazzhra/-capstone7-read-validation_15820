@@ -6,11 +6,14 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
-$routes->get('/', 'Home::index');
+// Halaman Utama - Sekarang pakai filter auth
+$routes->get('/', 'Home::index', ['filter' => 'auth']);
 
+// Rute Autentikasi (Jangan dikasih filter auth, nanti malah gak bisa login)
 $routes->get('login', 'AuthController::login');
 $routes->post('login', 'AuthController::login');
 $routes->get('logout', 'AuthController::logout');
 
-$routes->get('/produk', 'ProdukController::index');
-$routes->get('/keranjang', 'TransaksiController::index');
+// Rute Halaman Produk & Keranjang - Pakai filter auth
+$routes->get('produk', 'ProdukController::index', ['filter' => 'auth']);
+$routes->get('keranjang', 'TransaksiController::index', ['filter' => 'auth']);
